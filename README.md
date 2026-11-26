@@ -54,3 +54,55 @@ go test ./...
 ## License
 
 TBD
+
+## Application
+
+### Configuration
+
+The application reads configuration from environment variables.
+
+| Variable | Default | Description |
+|---|---|---|
+| PORT | 8080 | HTTP server port |
+| LOG_LEVEL | info | Logging level: debug, info, warn, error |
+| SHUTDOWN_TIMEOUT | 10s | Graceful shutdown timeout |
+
+### Run Locally
+
+Load environment variables:
+
+```bash
+set -a
+source .env
+set +a
+```
+
+Start the application:
+
+```bash
+go run ./cmd/server
+```
+
+### Health Check
+
+```bash
+curl http://localhost:8080/health
+```
+
+Expected response:
+
+```json
+{"status":"ok"}
+```
+
+### Build
+
+```bash
+go build -o bin/ouroboros ./cmd/server
+```
+
+### Graceful Shutdown
+
+The application handles SIGINT and SIGTERM signals.
+
+It stops accepting new HTTP connections and waits for active requests to finish, subject to the configured shutdown timeout.
